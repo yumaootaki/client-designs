@@ -561,7 +561,7 @@ class Component extends DCLogic {
       w.dataset.wipe = '1';
       w.style.clipPath = i % 2 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
       w.style.transition = 'clip-path 1.2s cubic-bezier(.77,0,.18,1)';
-      wrapIO.observe(w);
+      (window.__suWipes = window.__suWipes || []).push(w); if (!window.__suWipeBound) { window.__suWipeBound = 1; const chk = () => { const vh = window.innerHeight || 800; window.__suWipes = window.__suWipes.filter((x) => { const r = x.getBoundingClientRect(); if (r.top < vh * 0.85 && r.bottom > 0) { x.style.clipPath = 'inset(0 0 0 0)'; return false; } return true; }); }; window.addEventListener('scroll', chk, { passive: true }); window.addEventListener('resize', chk); setTimeout(chk, 50); setTimeout(chk, 600); }
       im.style.willChange = 'transform';
     });
     this._wipeIO = wrapIO;
