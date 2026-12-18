@@ -524,18 +524,22 @@ class Component extends DCLogic {
     // 1) photo wipe reveal + parallax
     const photos = [...root.querySelectorAll('section[data-screen-label]:not(#mv):not(#pagehead):not([data-motion="off"]) img')]
       .filter((im) => !im.closest('[class*="parts"]') && im.parentElement && getComputedStyle(im.parentElement).overflow === 'hidden');
+    // observe an unclipped outer box: a fully clipped element never reports as intersecting
     const wrapIO = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (!en.isIntersecting) return;
-      en.target.style.clipPath = 'inset(0 0 0 0)';
+      const w = en.target.__wipe || en.target;
+      w.style.clipPath = 'inset(0 0 0 0)';
       wrapIO.unobserve(en.target);
-    }), { threshold: 0.15 });
+    }), { threshold: 0.1 });
     photos.forEach((im, i) => {
       const w = im.parentElement;
       if (w.dataset.wipe) return;
       w.dataset.wipe = '1';
       w.style.clipPath = i % 2 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
       w.style.transition = 'clip-path 1.2s cubic-bezier(.77,0,.18,1)';
-      (window.__suWipes = window.__suWipes || []).push(w); if (!window.__suWipeBound) { window.__suWipeBound = 1; const chk = () => { const vh = window.innerHeight || 800; window.__suWipes = window.__suWipes.filter((x) => { const r = x.getBoundingClientRect(); if (r.top < vh * 0.85 && r.bottom > 0) { x.style.clipPath = 'inset(0 0 0 0)'; return false; } return true; }); }; window.addEventListener('scroll', chk, { passive: true }); window.addEventListener('resize', chk); setTimeout(chk, 50); setTimeout(chk, 600); }
+      const box = w.parentElement || w;
+      box.__wipe = w;
+      wrapIO.observe(box);
       im.style.willChange = 'transform';
     });
     this._wipeIO = wrapIO;
