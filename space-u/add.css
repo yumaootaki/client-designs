@@ -1,0 +1,109 @@
+/* === add.css 貼り付け ここから === */
+:root{--accent:#df3227;--navy:#04304a;--blue:#0b8ecf;--sky:#63cbf7;--dark:#04304a;--paper:#f6f3ec}
+/* ===== Cuezilla 動的パーツ add.css ミラー（SPACE U：ネイビー×水色、差し色の赤は最小） ===== */
+/* --- 新着情報帯 design-parts-52 --- */
+[class*="design-parts-52"]{padding:clamp(1.6rem,3.5vw,2.4rem) clamp(1.25rem,5vw,4rem)}
+[class*="design-parts-52"].bg-color{background:#f6f3ec !important}
+[class*="design-parts-52"] .container{max-width:1200px;margin:0 auto}
+[class*="design-parts-52"] .content{display:flex;align-items:center;gap:clamp(1rem,3vw,2.4rem);background:#fff;border:1px solid #dde3e8;padding:.4rem clamp(.8rem,2vw,1.4rem)}
+[class*="design-parts-52"] h4.banner-area{flex:0 0 auto;margin:0;background:#04304a !important;color:#fff !important;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.2em;font-size:.95rem;padding:.6rem 1.4rem;line-height:1}
+[class*="design-parts-52"] ul.mb-0{flex:1 1 auto;min-width:0;list-style:none;margin:0;padding:0}
+[class*="design-parts-52"] li{min-height:60px;display:flex;align-items:center}
+[class*="design-parts-52"] li a{display:flex;align-items:center;width:100%;min-height:44px;text-decoration:none;color:#1d2a33}
+[class*="design-parts-52"] li a:hover{color:#0b8ecf}
+[class*="design-parts-52"] .parts-52-textarea{display:flex;align-items:baseline;gap:clamp(.9rem,2vw,1.8rem);flex-wrap:wrap}
+[class*="design-parts-52"] .parts-52-textarea .date{font-family:'Oswald',sans-serif;color:#4a5965;letter-spacing:.08em;font-size:.98rem}
+[class*="design-parts-52"] .parts-52-textarea .d-inline-block{font-family:'Noto Sans JP',sans-serif;font-size:1rem;line-height:1.7}
+@media (max-width:991px){[class*="design-parts-52"] .content{flex-direction:column;align-items:stretch;gap:.6rem;padding:1rem}[class*="design-parts-52"] h4.banner-area{align-self:flex-start}}
+/* --- 記事カード parts228（TOP BLOG・施工実績一覧） --- */
+.parts228_section{background:#fff;padding:clamp(3.5rem,7vw,6rem) clamp(1.25rem,5vw,4rem)}
+#blog.parts228_section{background:#f6f3ec}
+.parts228_wrap{max-width:1200px;margin:0 auto}
+.top_blog_title_wrap{margin-bottom:clamp(2rem,4vw,3rem)}
+.top_blog_title_wrap h2{margin:0 0 .4rem;font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(1.9rem,1.3rem + 2vw,2.8rem);letter-spacing:.12em;color:#04304a}
+.top_blog_title_wrap p{margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:.95rem;color:#4a5965}
+.parts228_filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.parts228_filter_item{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #c5ced6;border-radius:2px;background:#fff;color:#04304a;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4}
+.parts228_filter_item:hover{border-color:#0b8ecf}
+.parts228_filter_item:focus-visible{outline:2px solid #0b8ecf;outline-offset:2px}
+.parts228_filter_item.is-active{background:#04304a;border-color:#04304a;color:#fff;font-weight:900}
+.parts228_post_list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.6vw,2rem);list-style:none;margin:0;padding:0}
+@media (max-width:991px){.parts228_post_list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.parts228_post_list{grid-template-columns:1fr}}
+.parts228_post_wrap{background:#fff;border:1px solid #dde3e8;display:flex;flex-direction:column;transition:box-shadow .3s}
+.parts228_post_wrap:hover{box-shadow:0 10px 26px rgba(4,48,74,.12)}
+.parts228_post_img{display:block;position:relative;height:220px;overflow:hidden;background:#cfd6dc}
+.parts228_post_img a{position:absolute;inset:0;display:block}
+.parts228_post_img img{width:100%;height:100%;object-fit:cover}
+.parts228_post_img .ph,.parts228_post_img [role="img"]{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background-color:#cfd6dc;background-size:cover !important;background-position:center !important;font-size:0 !important;color:transparent !important}
+.parts228_post_body{padding:1.2rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.55rem}
+.parts228_post_status{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.parts228_post_date{font-family:'Oswald',sans-serif;font-size:.92rem;letter-spacing:.06em;color:#4a5965}
+.parts-blog-ex_tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;background:#04304a;color:#fff;font-size:.76rem;font-weight:700}
+.parts228_post_title-excerpt{margin:0}
+.parts228_post_title{margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:1.04rem;line-height:1.65;color:#04304a}
+.parts228_post_title a{color:inherit;text-decoration:none}
+.parts228_pagenation{display:flex;justify-content:center;gap:8px;margin-top:clamp(2.4rem,5vw,3.4rem)}
+.parts228_pagenation a,.parts228_pagenation span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #c5ced6;color:#04304a;text-decoration:none;font-family:'Oswald',sans-serif}
+.parts228_pagenation .current{background:#04304a;border-color:#04304a;color:#fff}
+.top_blog_more{display:flex;justify-content:center;margin-top:clamp(2rem,4vw,3rem)}
+.top_blog_more a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 2.6rem;border:2px solid #04304a;color:#04304a;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.18em;text-decoration:none;transition:background .25s,color .25s}
+.top_blog_more a:hover{background:#04304a;color:#fff}
+/* --- ブログ一覧 parts222 --- */
+.parts222_section{background:#fff;padding:clamp(3rem,6vw,5rem) clamp(1.25rem,5vw,4rem) clamp(4rem,8vw,6rem)}
+.parts222_section > h2{max-width:1200px;margin:0 auto clamp(1.6rem,3vw,2.4rem);font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);letter-spacing:.12em;color:#04304a}
+.parts222_wrap{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(2rem,4vw,3.5rem);align-items:flex-start}
+.parts222_main{flex:999 1 560px;min-width:0}
+.parts222_sidebar{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2rem}
+.parts222_post_list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,1.8rem);list-style:none;margin:0;padding:0}
+@media (max-width:600px){.parts222_post_list{grid-template-columns:1fr}}
+.parts222_post_wrap{border:1px solid #dde3e8;background:#fff}
+.parts222_post_wrap > a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.parts222_post_wrap > a:hover .parts222_post_title{color:#0b8ecf}
+.parts222_post_img{position:relative;aspect-ratio:16 / 10;overflow:hidden;background:#cfd6dc}
+.parts222_post_img .ph{position:absolute;inset:0;background-size:cover !important;background-position:center !important;font-size:0 !important;color:transparent !important}
+.parts222_post_status{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem 0}
+.parts222_post_date{font-family:'Oswald',sans-serif;font-size:.9rem;color:#4a5965}
+.parts222_post_category{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid #04304a;color:#04304a;font-size:.76rem;font-weight:700}
+.parts222_post_title-excerpt{padding:.5rem 1.2rem 1.3rem}
+.parts222_post_title{margin:0;font-size:1.02rem;line-height:1.65;color:#04304a;font-weight:700}
+.parts222_pagenation{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2.4rem}
+.parts222_pagenation a,.parts222_pagenation span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid #c5ced6;color:#04304a;text-decoration:none;font-size:.9rem}
+.parts222_pagenation .current{background:#04304a;border-color:#04304a;color:#fff}
+.parts222_sidebar_wrap h3{margin:0;padding:.8rem 1rem;background:#04304a;color:#fff;font-size:.98rem;letter-spacing:.06em}
+.parts222_sidebar_wrap ul{list-style:none;margin:0;padding:0}
+.parts222_sidebar_wrap li a{display:flex;flex-direction:column;gap:.2rem;min-height:44px;padding:.85rem .4rem;border-bottom:1px solid #dde3e8;color:#1d2a33;text-decoration:none}
+.parts222_sidebar_wrap li a:hover{color:#0b8ecf}
+.parts222_sidebar_date{font-family:'Oswald',sans-serif;font-size:.82rem;color:#4a5965}
+.parts222_sidebar_post_title,.parts222_sidebar_post_category{margin:0;font-size:.94rem;line-height:1.6}
+.category_post_count li a{flex-direction:row;align-items:center;justify-content:space-between}
+.parts222_sidebar_post_category_count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;border:1px solid #c5ced6;font-size:.8rem}
+/* --- 導入文 parts210 / フォーム parts213・parts219（フラット） --- */
+.parts210_section_content{padding:clamp(3rem,6vw,4.5rem) clamp(1.25rem,5vw,4rem) 0;scroll-margin-top:90px}
+.parts210_content_wrap{max-width:820px;margin:0 auto;text-align:center}
+.parts210_content{font-family:'Noto Sans JP',sans-serif;font-size:clamp(.96rem,.92rem + .25vw,1.05rem);line-height:2.05;color:#1d2a33}
+.contact_section{background:#fff;padding:clamp(2rem,4vw,3rem) clamp(1.25rem,5vw,4rem) clamp(4rem,8vw,6rem)}
+.parts213_section_form,.parts219_section_form{max-width:780px;margin:0 auto}
+.parts213_form_wrap form,.parts219_form_wrap form{display:flex;flex-direction:column}
+.parts213_form_wrap dl,.parts219_form_wrap dl{display:grid;grid-template-columns:1fr;gap:.55rem;margin:0;padding:1.4rem 0}
+.parts213_form_wrap dt,.parts219_form_wrap dt{font-weight:700;font-size:.98rem;color:#04304a;display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem}
+.parts213_form_wrap dd,.parts219_form_wrap dd{margin:0}
+.parts213_form_wrap .required,.parts219_form_wrap .required{font-size:.72rem;font-weight:700;color:#fff;background:#04304a;padding:.18rem .6rem;line-height:1.3;align-self:center}
+.parts213_form_wrap .attention,.parts219_form_wrap .attention{display:block;flex:1 1 100%;font-weight:400;font-size:.82rem;line-height:1.7;color:#b3261e;margin-top:.2rem}
+.parts213_form_wrap .form_text_dt,.parts219_form_wrap .form_text_dt{flex-direction:column;align-items:flex-start}
+.parts213_form_wrap input[type="text"],.parts213_form_wrap input[type="email"],.parts213_form_wrap textarea,.parts219_form_wrap input[type="text"],.parts219_form_wrap input[type="email"],.parts219_form_wrap input[type="tel"],.parts219_form_wrap textarea{width:100%;min-height:48px;font-family:'Noto Sans JP',sans-serif;font-size:1rem;color:#1d2a33;background:#fff;border:1px solid #9aa7b1;border-radius:0;padding:.8rem 1rem;line-height:1.6}
+.parts213_form_wrap input:focus,.parts213_form_wrap textarea:focus,.parts219_form_wrap input:focus,.parts219_form_wrap textarea:focus{outline:2px solid #0b8ecf;outline-offset:1px;border-color:#04304a}
+.parts213_form_wrap input::placeholder,.parts213_form_wrap textarea::placeholder,.parts219_form_wrap input::placeholder,.parts219_form_wrap textarea::placeholder{color:#6b7883}
+.parts213_form_wrap textarea,.parts219_form_wrap textarea{min-height:180px;resize:vertical}
+.parts213_form_wrap .checkbox_group{display:flex;flex-direction:column;gap:.5rem}
+.parts213_form_wrap .checkbox_group label{display:flex;align-items:center;gap:.7rem;min-height:44px;font-size:.98rem;cursor:pointer}
+.parts213_form_wrap .checkbox_group input[type="checkbox"]{width:20px;height:20px;accent-color:#04304a;flex:0 0 auto}
+.parts219_form_wrap .form_address dd{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.parts219_form_wrap .form_address .zip{max-width:9rem}
+.parts219_form_wrap .form_address input[name="address"]{flex:1 1 260px}
+.parts219_form_wrap input[type="file"]{font-size:.92rem;min-height:44px}
+.parts213_form_wrap .error,.parts219_form_wrap .error{margin:.3rem 0 0;font-size:.82rem;color:#b3261e;min-height:1em}
+.parts213_form_wrap .contact_submit,.parts219_form_wrap .contact_submit{margin-top:2rem;display:flex;justify-content:center}
+.parts213_form_wrap .contact_submit input[type="submit"],.parts219_form_wrap .contact_submit input[type="submit"]{appearance:none;cursor:pointer;min-height:56px;font-family:'Noto Sans JP',sans-serif;font-weight:700;letter-spacing:.12em;font-size:1rem;color:#fff;background:#04304a;border:2px solid #04304a;border-radius:0;padding:0 3.6rem}
+.parts213_form_wrap .contact_submit input[type="submit"]:hover,.parts219_form_wrap .contact_submit input[type="submit"]:hover{background:#fff;color:#04304a}
+/* 写真差し替え（プレビュー用の仮背景。本番はCMSのアイキャッチが入るため不要） */
