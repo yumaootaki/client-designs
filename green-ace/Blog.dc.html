@@ -8,8 +8,8 @@
 <script src="./runtime/react.js"></script>
 <script src="./runtime/react-dom.js"></script>
 <script src="./runtime/support.js"></script>
-<link rel="stylesheet" href="./site.css">
-<script src="./motion.js"></script>
+<link rel="stylesheet" href="./site.css?v=12231522">
+<script src="./motion.js?v=12231522"></script>
 </head>
 <body>
 <x-dc>
@@ -25,12 +25,12 @@ body{margin:0}
 <button class="mb" type="button" onClick="{{ toggle }}" aria-expanded="{{ isOpen }}">{{ menuLabel }}</button>
 <ul class="nav {{ open }}">
 <li><a href="First.dc.html">外構工事をお考えの方へ</a></li>
-<li><a href="Service.dc.html">業務案内</a><ul><li><a href="Service.dc.html">業務案内</a></li><li><a href="Newbuild.dc.html">ハウスメーカーで外構を検討中の方へ</a></li><li><a href="Flow.dc.html">ご依頼の流れ</a></li></ul></li>
+<li><a class="nb" href="Newbuild.dc.html">新築の外構</a></li>
+<li><a href="Service.dc.html">業務案内</a><ul><li><a href="Service.dc.html">業務案内</a></li><li><a href="Flow.dc.html">ご依頼の流れ</a></li></ul></li>
 <li><a href="Works.dc.html">施工実績</a><ul><li><a href="Works.dc.html">施工実績</a></li><li><a href="Voice.dc.html">お客様の声</a></li></ul></li>
 <li><a href="Price.dc.html">料金の目安</a></li>
-<li><a href="About.dc.html">私たちのこと</a><ul><li><a href="About.dc.html">グリーンエースについて</a></li><li><a href="Reason.dc.html">選ばれる理由</a></li><li><a href="Company.dc.html">会社概要</a></li></ul></li>
+<li><a href="About.dc.html">私たちのこと</a><ul><li><a href="About.dc.html">グリーンエースについて</a></li><li><a href="Reason.dc.html">選ばれる理由</a></li><li><a href="Company.dc.html">会社概要</a></li><li><a href="Blog.dc.html" aria-current="page">ブログ</a></li></ul></li>
 <li><a href="Faq.dc.html">よくある質問</a></li>
-<li><a href="Blog.dc.html" aria-current="page">ブログ</a></li>
 </ul>
 <a class="btn main" href="Contact.dc.html">無料で相談する</a>
 </header>
@@ -63,6 +63,7 @@ body{margin:0}
 </div>
 </section>
 </main>
+<aside class="hmb"><div class="in"><a href="Newbuild.dc.html"><img src="./assets/c6ff6c90c6394b91d0ef78be14f931ce.webp" alt=""><span><b>ハウスメーカーで外構を検討中の方へ</b><span>頼み方の違いを、表で比べられます。</span></span><em>くわしく見る</em></a></div></aside>
 <section class="cta">
 <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V26C220 2 420 2 700 22s520 22 740-6v30z" fill="#fbf1df"></path></svg>
 <div class="in box">

@@ -8,8 +8,8 @@
 <script src="./runtime/react.js"></script>
 <script src="./runtime/react-dom.js"></script>
 <script src="./runtime/support.js"></script>
-<link rel="stylesheet" href="./site.css">
-<script src="./motion.js"></script>
+<link rel="stylesheet" href="./site.css?v=12231522">
+<script src="./motion.js?v=12231522"></script>
 </head>
 <body>
 <x-dc>
@@ -26,12 +26,12 @@ body{margin:0}
 <button class="mb" type="button" onClick="{{ toggle }}" aria-expanded="{{ isOpen }}">{{ menuLabel }}</button>
 <ul class="nav {{ open }}">
 <li><a href="First.dc.html">外構工事をお考えの方へ</a></li>
-<li><a href="Service.dc.html">業務案内</a><ul><li><a href="Service.dc.html">業務案内</a></li><li><a href="Newbuild.dc.html">ハウスメーカーで外構を検討中の方へ</a></li><li><a href="Flow.dc.html">ご依頼の流れ</a></li></ul></li>
+<li><a class="nb" href="Newbuild.dc.html">新築の外構</a></li>
+<li><a href="Service.dc.html">業務案内</a><ul><li><a href="Service.dc.html">業務案内</a></li><li><a href="Flow.dc.html">ご依頼の流れ</a></li></ul></li>
 <li><a href="Works.dc.html">施工実績</a><ul><li><a href="Works.dc.html">施工実績</a></li><li><a href="Voice.dc.html">お客様の声</a></li></ul></li>
 <li><a href="Price.dc.html">料金の目安</a></li>
-<li><a href="About.dc.html">私たちのこと</a><ul><li><a href="About.dc.html">グリーンエースについて</a></li><li><a href="Reason.dc.html">選ばれる理由</a></li><li><a href="Company.dc.html">会社概要</a></li></ul></li>
+<li><a href="About.dc.html">私たちのこと</a><ul><li><a href="About.dc.html">グリーンエースについて</a></li><li><a href="Reason.dc.html">選ばれる理由</a></li><li><a href="Company.dc.html">会社概要</a></li><li><a href="Blog.dc.html">ブログ</a></li></ul></li>
 <li><a href="Faq.dc.html">よくある質問</a></li>
-<li><a href="Blog.dc.html">ブログ</a></li>
 </ul>
 <a class="btn main" href="Contact.dc.html">無料で相談する</a>
 </header>
@@ -50,6 +50,7 @@ body{margin:0}
 
 </div>
 </section>
+<section class="entry"><div class="in"><a class="way hot" href="Newbuild.dc.html"><img src="./assets/cb739d33c3f1c4c19eb4fad7e03df7b6.jpg" alt=""><span><small>これから建てる・建てている方</small><b>ハウスメーカーで<br>外構を検討中の方へ</b><em>頼み方の違いを見る</em></span></a><a class="way" href="First.dc.html"><img src="./assets/8d73866434d0430bc80d1ba17b2cdd7c.jpg" alt=""><span><small>今のお住まいを変えたい方</small><b>外構工事を<br>お考えの方へ</b><em>はじめての方はこちら</em></span></a></div></section>
 
 <section class="sec cr">
 <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V26C220 2 420 2 700 22s520 22 740-6v30z" fill="#fbf1df"></path></svg>
@@ -67,12 +68,7 @@ body{margin:0}
 </div>
 </section>
 
-<section class="sec">
-<div class="in duo">
-<div class="pc"><img class="ph" src="./assets/dd3a2f40b419a508079349edc6369e71.jpg" alt="図面を広げて打ち合わせをする様子のイラスト" style="height: 390px; object-position: 60% 40%; border-radius: 32px 32px 32px 150px"></div>
-<div class="tx"><h2>外構は、専門店に直接頼むこともできます。</h2><p>家を建てる会社にまとめて頼む方法のほかに、外構だけを専門店に頼む方法があります。暮らし方や予算を、工事をする会社に直接伝えられます。</p><a class="btn" href="Newbuild.dc.html">ハウスメーカーで外構を検討中の方へ</a></div>
-</div>
-</section>
+<section class="sec hm"><div class="in duo"><div class="pc"><img class="ph" src="./assets/dd3a2f40b419a508079349edc6369e71.jpg" alt="図面を広げて打ち合わせをする様子のイラスト" style="height: 460px; object-position: 60% 40%; border-radius: 32px 32px 32px 150px"></div><div class="tx"><p class="tag">家を建てている方・これから建てる方へ</p><h2>外構は、専門店に直接頼むこともできます。</h2><p>建物は住宅会社さんに、外構は外構の専門店に。暮らし方や予算を、工事をする会社に直接伝えられます。</p><ul class="chk"><li>外構の見積りを見て、予算に悩んでいる</li><li>今のプランが、自分たちの暮らしに合うか分からない</li><li>いつ、どこに相談すればいいか分からない</li></ul><div class="btns"><a class="btn hotb" href="Newbuild.dc.html">2つの頼み方の違いを見る</a><a class="btn line" href="Contact.dc.html">図面を見せて相談する</a></div></div></div></section>
 
 <section class="build" aria-label="外構ができていくまで">
 <div class="stick">

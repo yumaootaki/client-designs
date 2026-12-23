@@ -7,21 +7,30 @@ var still=rm||off||!('IntersectionObserver' in window);
 de.classList.add(still?'still':'mo');
 var ease=function(t){return 1-Math.pow(1-t,3)},cl=function(v){return v<0?0:v>1?1:v};
 function ready(f){var n=0,t=setInterval(function(){if(document.querySelector('.ga footer')&&document.querySelector('.ga h1')){clearInterval(t);f()}else if(++n>400){clearInterval(t);de.classList.remove('mo')}},25)}
-ready(function(){
- var tg=document.querySelector('.ga .mot');if(tg&&!rm){tg.textContent=off?'動きをつける':'動きを止める';tg.addEventListener('click',window.gaStill)}else if(tg)tg.style.display='none';
+var seen=false,root=null;try{seen=sessionStorage.getItem('ga-hero')==='1'}catch(e){}
+function init(){
+ root=document.querySelector('.ga main');
+ var tg=document.querySelector('.ga .mot');if(tg&&!rm){tg.textContent=off?'動きをつける':'動きを止める';tg.onclick=window.gaStill}else if(tg)tg.style.display='none';
  if(still){build(true);return}
  try{reveal();ills();leaves();build(false);hero()}catch(e){de.classList.remove('mo');throw e}
+}
+ready(function(){
+ init();
+ // 保険:画面の中身が作り直されたら準備をやり直す。見えているのに現れていないものは出す
+ setInterval(function(){
+  var m=document.querySelector('.ga main');if(m&&m!==root&&document.querySelector('.ga footer')){init();return}
+  if(still)return;
+  document.querySelectorAll('[data-pic]:not([data-on]),[data-up]:not([data-on]),[data-item]:not([data-on]),[data-step]:not([data-on])').forEach(function(x){var b=(x.hasAttribute('data-pic')?x.parentElement:x).getBoundingClientRect();if(b.height&&b.top<innerHeight*.85)x.setAttribute('data-on','')});
+ },350);
 });
 /* スクロールで現れる */
 function reveal(){
- var on=function(t){t._ok=1;[t].concat(t._g||[]).forEach(function(x){x.setAttribute('data-on','')})},all=[];
+ var on=function(t){t._ok=1;[t].concat(t._g||[]).forEach(function(x){x.setAttribute('data-on','')})};
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&e.boundingClientRect.bottom>0)return;io.unobserve(e.target);on(e.target)})},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
  var pic=document.querySelectorAll('main .ph:not(.top .ph),main [data-picture-slot],.cta .ph');
- pic.forEach(function(p){if(p.closest('.top'))return;p.setAttribute('data-pic','');var h=p.parentElement;(h._g=h._g||[]).push(p);io.observe(h);all.push(h)});
- document.querySelectorAll('.sec .head,.duo .tx,.lad .it>div:last-child,.guide,.cta .tx').forEach(function(x){x.setAttribute('data-up','');io.observe(x);all.push(x)});
- document.querySelectorAll('.worry,.steps,.vs,.c3,.c4,.why,.chk,.qa,.t tbody,.ask,.jump,.near,.worr').forEach(function(g){[].forEach.call(g.children,function(x,i){if(x.closest('[data-up]')&&!g.matches('.why,.chk'))return;x.setAttribute(g.matches('.steps')?'data-step':'data-item','');x.style.setProperty('--d',(i%6)*.11+'s');io.observe(x);all.push(x)})});
- // 保険:見えているのに現れていないものを出す
- var iv=setInterval(function(){all=all.filter(function(t){if(t._ok)return false;var b=t.getBoundingClientRect();if(b.height&&b.top<innerHeight*.85){on(t);return false}return true});if(!all.length)clearInterval(iv)},350);
+ pic.forEach(function(p){if(p.closest('.top'))return;p.setAttribute('data-pic','');var h=p.parentElement;(h._g=h._g||[]).push(p);io.observe(h)});
+ document.querySelectorAll('.sec .head,.duo .tx,.lad .it>div:last-child,.guide,.cta .tx').forEach(function(x){x.setAttribute('data-up','');io.observe(x)});
+ document.querySelectorAll('.worry,.steps,.vs,.c3,.c4,.why,.chk,.qa,.t tbody,.ask,.jump,.near,.worr').forEach(function(g){[].forEach.call(g.children,function(x,i){if(x.closest('[data-up]')&&!g.matches('.why,.chk'))return;x.setAttribute(g.matches('.steps')?'data-step':'data-item','');x.style.setProperty('--d',(i%6)*.11+'s');io.observe(x)})});
 }
 /* お悩みの絵:見えている間だけ動かす */
 function ills(){
@@ -34,14 +43,14 @@ function ills(){
 /* 葉っぱ */
 function leaf(host,css,cls){var s=document.createElement('span');s.className='leaf '+(cls||'');s.style.cssText=css;s.innerHTML='<b></b>';host.appendChild(s);return s}
 function leaves(){
- var h=document.createElement('div');h.className='leaves';h.setAttribute('aria-hidden','true');document.querySelector('.ga').appendChild(h);
+ var o=document.querySelector('.leaves');if(o)o.remove();var h=document.createElement('div');h.className='leaves';h.setAttribute('aria-hidden','true');document.querySelector('.ga').appendChild(h);
  var n=innerWidth<821?4:9;for(var i=0;i<n;i++){var L=i%2;leaf(h,(L?'right:':'left:')+(i*1.7%6)+'%;--s:'+(14+i*5%13)+'px;--c:'+['#8fb46f','#6f9c57','#a9c48f','#d9a066'][i%4]+';--w:'+(L?-1:1)*(30+i*9)+'px;animation-duration:'+(11+i*1.7)+'s;animation-delay:'+(-i*2.6)+'s')}
 }
 /* 最初の画面:線画 → 水彩 */
 function hero(){
  var pic=document.querySelector('.hero .pic');if(!pic)return;
  var hr=pic.closest('.hero'),img=pic.querySelector('img'),h1=hr.querySelector('h1');
- var seen=false;try{seen=sessionStorage.getItem('ga-hero')==='1';sessionStorage.setItem('ga-hero','1')}catch(e){}
+ try{sessionStorage.setItem('ga-hero','1')}catch(e){}
  // 見出しを1文字ずつ
  h1.setAttribute('aria-label',h1.textContent);var k=0;[].slice.call(h1.childNodes).forEach(function(n){if(n.nodeType!==3)return;var w=document.createElement('span');w.setAttribute('aria-hidden','true');n.data.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--d',(k++*.055)+'s');w.appendChild(s)});h1.replaceChild(w,n)});
  var show=function(){hr.classList.add('say')};
