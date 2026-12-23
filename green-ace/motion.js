@@ -8,7 +8,7 @@ de.classList.add(still?'still':'mo');
 var ease=function(t){return 1-Math.pow(1-t,3)},cl=function(v){return v<0?0:v>1?1:v};
 function done(){return document.readyState!=='loading'&&!document.querySelector('x-dc')&&document.querySelector('.ga h1[data-dc-tpl]')&&document.querySelector('.ga footer[data-dc-tpl]')}
 function ready(f){var n=0,t=setInterval(function(){if(done()){clearInterval(t);f()}else if(++n>400){clearInterval(t);de.classList.remove('mo')}},25)}
-var seen=false,root=null;try{seen=sessionStorage.getItem('ga-hero')==='1'}catch(e){}
+var root=null;
 function init(){
  root=document.querySelector('.ga main');
  var tg=document.querySelector('.ga .mot');if(tg&&!rm){tg.setAttribute('data-t',off?'動きをつける':'動きを止める');tg.onclick=window.gaStill}else if(tg)tg.style.display='none';
@@ -23,6 +23,11 @@ ready(function(){
   if(still)return;
   document.querySelectorAll('[data-pic]:not([data-on]),[data-up]:not([data-on]),[data-item]:not([data-on]),[data-step]:not([data-on])').forEach(function(x){var b=(x.hasAttribute('data-pic')?x.parentElement:x).getBoundingClientRect();if(b.height&&b.top<innerHeight*.85)x.setAttribute('data-on','')});
  },350);
+});
+/* 「戻る」でTOPに戻ったとき(前の画面がそのまま出る場合)も、最初の演出をもう一度流す */
+addEventListener('pageshow',function(e){
+ var h=document.querySelector('.hero.fin');if(!e.persisted||still||!h||scrollY>innerHeight*.5)return;
+ h.querySelectorAll('canvas.draw').forEach(function(c){c.remove()});h.classList.remove('fin','say');hero();
 });
 /* スクロールで現れる */
 function reveal(){
@@ -51,11 +56,9 @@ function leaves(){
 function hero(){
  var pic=document.querySelector('.hero .pic');if(!pic)return;
  var hr=pic.closest('.hero'),img=pic.querySelector('img');
- try{sessionStorage.setItem('ga-hero','1')}catch(e){}
  var show=function(){hr.classList.add('say')};
  var fin=function(){hr.classList.add('fin');show()};
  var guard=setTimeout(fin,7000);
- if(seen){fin();return}
  var ln=new Image();var go=function(){
   var W=img.clientWidth,H=img.clientHeight,r=Math.min(devicePixelRatio||1,1.5);if(!W||!ln.naturalWidth){fin();return}
   var mk=function(){var c=document.createElement('canvas');c.width=W*r;c.height=H*r;return c};
