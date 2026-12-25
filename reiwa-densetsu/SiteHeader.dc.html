@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="96a88cc5-b513-420b-83aa-aa6569e0ffba"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho+B1:wght@600;700;800&amp;display=swap" rel="stylesheet">
+</helmet>
+<header style="position:fixed;top:0;left:0;right:0;z-index:75;background:rgba(255,255,255,0.96);border-bottom:1px solid #dde0e6;font-family:'Noto Sans JP',sans-serif;color:#0f1f3a">
+  <div style="min-height:76px;padding:0 clamp(1rem,3vw,2.75rem);display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="/" style="display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:44px;color:#0f1f3a;text-decoration:none;flex-shrink:0">
+      <span style="display:flex;align-items:baseline;gap:8px;white-space:nowrap"><span style="font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:0.06em;line-height:1">令和電設</span><span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(.85rem,1.4vw,1rem);letter-spacing:.24em;color:#0f1f3a;border-bottom:2px solid #f5c400">RECRUIT</span></span>
+      <span style="font-size:0.66rem;font-weight:700;letter-spacing:0.12em;color:#5b6372;white-space:nowrap">合同会社令和電設 採用サイト</span>
+    </a>
+    <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="メインメニュー" style="display:flex;align-items:center;gap:2px">
+        <a href="/recruit/electrician" style="padding:10px 12px;font-size:0.92rem;font-weight:500;color:#0f1f3a;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent" style-hover="border-color:#f5c400">電気工事士</a>
+        <a href="/recruit/sekoukanri" style="padding:10px 12px;font-size:0.92rem;font-weight:500;color:#0f1f3a;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent" style-hover="border-color:#f5c400">施工管理</a>
+        <a href="/recruit/part-time" style="padding:10px 12px;font-size:0.92rem;font-weight:500;color:#0f1f3a;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent" style-hover="border-color:#f5c400">アルバイト</a>
+        <a href="/company" style="padding:10px 12px;font-size:0.92rem;font-weight:500;color:#0f1f3a;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent" style-hover="border-color:#f5c400">会社概要</a>
+        <a href="/blog" style="padding:10px 12px;font-size:0.92rem;font-weight:500;color:#0f1f3a;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent" style-hover="border-color:#f5c400">コラム</a>
+      </nav>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:10px">
+      <sc-if value="{{ showTel }}" hint-placeholder-val="{{ true }}">
+        <a href="tel:0363824515" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;color:#0f1f3a;text-decoration:none;white-space:nowrap"><span style="font-size:.72rem;font-weight:700;color:#5b6372">TEL</span><span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.35rem;letter-spacing:0.04em">03-6382-4515</span></a>
+      </sc-if>
+      <sc-if value="{{ showCta }}" hint-placeholder-val="{{ true }}">
+        <a href="/form/inquiry" style="display:inline-flex;align-items:center;height:48px;padding:0 26px;background:#f5c400;border:1px solid #f5c400;color:#0f1f3a;font-weight:700;font-size:0.95rem;letter-spacing:0.08em;text-decoration:none;white-space:nowrap;transition:background .25s" style-hover="background:#0f1f3a;color:#fff;border-color:#0f1f3a">応募する</a>
+      </sc-if>
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="{{ burgerLabel }}" aria-expanded="{{ menuOpen }}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:116px;height:48px;border:1px solid #0f1f3a;border-radius:0;background:{{ btnBg }};color:{{ btnFg }};font-family:'Cormorant Garamond',serif;font-weight:700;font-size:0.95rem;letter-spacing:0.22em;cursor:pointer;flex-shrink:0;transition:background .25s,color .25s">
+        <span aria-hidden="true" style="display:flex;flex-direction:column;gap:5px">
+          <span style="display:block;width:20px;height:2px;background:currentColor"></span>
+          <span style="display:block;width:20px;height:2px;background:currentColor"></span>
+          <span style="display:block;width:12px;height:2px;background:#f5c400"></span>
+        </span>{{ btnText }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <nav aria-label="メインメニュー" style="position:fixed;top:77px;left:0;right:0;bottom:0;z-index:70;overflow-y:auto;background:#0a1528;color:#fff;padding:clamp(28px,6vw,72px) clamp(1.25rem,6vw,5rem) 120px;font-family:'Noto Sans JP',sans-serif">
+    <div aria-hidden="true" style="position:absolute;top:6%;left:-2%;display:flex;flex-direction:column;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(3rem,10vw,8rem);line-height:1.05;white-space:nowrap;color:transparent;pointer-events:none">
+      <span style="-webkit-text-stroke:1px rgba(255,255,255,.08)">REIWA DENSETSU</span>
+      <span style="-webkit-text-stroke:1px rgba(245,196,0,.16);margin-left:-3vw">RECRUIT</span>
+    </div>
+    <p style="position:relative;margin:0 0 clamp(28px,5vw,48px);font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.3em;font-size:14px;color:#c9cfda">MENU</p>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(32px,5vw,64px);max-width:1180px">
+      <div>
+        <p style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.26em;font-size:13px;color:#f5c400">JOBS</p>
+        <div style="display:flex;flex-direction:column">
+          <a href="/recruit/electrician" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:56px;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:clamp(1.3rem,1.1rem + 1vw,1.7rem);color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">電気工事士（正社員）</a>
+          <a href="/recruit/sekoukanri" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:56px;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:clamp(1.3rem,1.1rem + 1vw,1.7rem);color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">施工管理（見習いから）</a>
+          <a href="/recruit/part-time" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:56px;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:clamp(1.3rem,1.1rem + 1vw,1.7rem);color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">アルバイト・パート</a>
+        </div>
+      </div>
+      <div>
+        <p style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.26em;font-size:13px;color:#f5c400">COMPANY</p>
+        <div style="display:flex;flex-direction:column">
+          <a href="/" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:48px;font-size:18px;color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">TOP</a>
+          <a href="/company" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:48px;font-size:18px;color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">会社概要</a>
+          <a href="/blog" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:48px;font-size:18px;color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">コラム</a>
+          <a href="https://www.reiwa-densetsu.co.jp/" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:8px;min-height:48px;font-size:18px;color:#fff;text-decoration:none;border-bottom:1px solid #1f3152" style-hover="color:#f5c400">工事のご依頼（コーポレートサイト）<span aria-hidden="true" style="font-size:.75em">↗</span></a>
+        </div>
+      </div>
+      <div>
+        <p style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.26em;font-size:13px;color:#f5c400">ENTRY</p>
+        <a href="/form/inquiry" onClick="{{ closeMenu }}" style="display:flex;align-items:center;justify-content:center;min-height:56px;margin-bottom:22px;background:#f5c400;color:#0f1f3a;font-weight:700;font-size:16px;letter-spacing:.08em;text-decoration:none" style-hover="background:#fff">応募・お問い合わせ</a>
+        <div style="border-top:1px solid #1f3152;padding-top:18px">
+          <p style="margin:0 0 6px;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:20px;letter-spacing:.06em">合同会社令和電設</p>
+          <p style="margin:0 0 12px;font-size:13px;line-height:1.8;color:#c9cfda">東京都中野区中央4丁目8-3-201<br>TEL <a href="tel:0363824515" style="color:#fff">03-6382-4515</a></p>
+          <a href="/privacypolicy" onClick="{{ closeMenu }}" style="display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#c9cfda" style-hover="color:#fff">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</sc-if>
+
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:44;display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border-top:1px solid #dde0e6;padding-bottom:env(safe-area-inset-bottom);font-family:'Noto Sans JP',sans-serif">
+    <a href="tel:0363824515" style="display:flex;align-items:center;justify-content:center;min-height:60px;background:#0f1f3a;color:#fff;font-weight:700;font-size:0.92rem;letter-spacing:.04em;text-decoration:none">電話</a>
+    <a href="#line" style="display:flex;align-items:center;justify-content:center;min-height:60px;background:#1f3152;color:#fff;font-weight:700;font-size:0.92rem;letter-spacing:.04em;text-decoration:none">LINE</a>
+    <a href="/form/inquiry" style="display:flex;align-items:center;justify-content:center;min-height:60px;background:#f5c400;color:#0f1f3a;font-weight:700;font-size:0.92rem;letter-spacing:.04em;text-decoration:none">応募する</a>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:96}}">
+class Component extends DCLogic {
+  state = { w: 1280, menuOpen: false };
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ w: window.innerWidth });
+    this._onKey = (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.setMenu(false); };
+    window.addEventListener('resize', this._onResize);
+    window.addEventListener('keydown', this._onKey);
+    this._onResize();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('keydown', this._onKey);
+    document.body.style.overflow = '';
+  }
+
+  setMenu(open) {
+    document.body.style.overflow = open ? 'hidden' : '';
+    this.setState({ menuOpen: open });
+  }
+
+  renderVals() {
+    const { w, menuOpen } = this.state;
+    return {
+      isMobile: w <= 900,
+      showNav: w >= 1240,
+      showTel: w >= 1100,
+      showCta: w > 900,
+      menuOpen,
+      burgerLabel: menuOpen ? 'メニューを閉じる' : 'メニューを開く',
+      btnText: menuOpen ? 'CLOSE' : 'MENU',
+      btnBg: menuOpen ? '#0f1f3a' : '#fff',
+      btnFg: menuOpen ? '#fff' : '#0f1f3a',
+      toggleMenu: () => this.setMenu(!menuOpen),
+      closeMenu: () => this.setMenu(false),
+    };
+  }
+}
+</script>
+</body>
+</html>
